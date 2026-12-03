@@ -2,58 +2,227 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Painel de Prescrições - Frutuoso Gomes/RN</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Envio e Impressão de Receitas - Agente de Saúde</title>
   <style>
     :root {
       --primary: #0284c7;
+      --primary-dark: #0369a1;
       --success: #16a34a;
-      --bg: #f8fafc;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
       --border: #cbd5e1;
       --cor-psf: #cc0000;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); padding: 12px; color: #1e293b; }
-    .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 18px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-    h1 { margin-bottom: 14px; font-size: 1.25rem; color: var(--primary); }
-    
-    .toolbar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; align-items: center; }
-    
-    /* Caixa de Seleção com Seta */
-    .select-paciente {
-      flex: 1 1 240px;
-      padding: 10px 12px;
-      border: 1.5px solid var(--primary);
-      border-radius: 6px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      background: var(--card);
+      width: 100%;
+      max-width: 540px;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+
+    .header {
+      margin-bottom: 14px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .header p {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* BARRA DE BUSCA E SETAS DA PLANILHA */
+    .search-box {
+      background: #e0f2fe;
+      border: 1.5px solid #bae6fd;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-box-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-mini {
+      width: auto !important;
+      padding: 5px 10px !important;
+      font-size: 0.75rem !important;
+      margin: 0 !important;
+      background: #059669 !important;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .btn-arrow {
+      width: 100% !important;
+      padding: 10px 0 !important;
+      margin: 0 !important;
+      font-size: 1.1rem !important;
+      background: var(--primary-dark) !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      color: #334155;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
       font-size: 0.95rem;
-      font-weight: 600;
-      background-color: #fff;
-      color: #0f172a;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .med-group {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 11px;
+      margin-bottom: 12px;
+    }
+
+    .med-title {
+      font-size: 0.82rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+      background: var(--primary);
+      border: none;
+      border-radius: 8px;
       cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
     }
 
-    .search-input {
-      flex: 1 1 200px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
+    button:active {
+      opacity: 0.85;
+    }
+
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* BOTÕES DE IMPRESSÃO */
+    .print-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-print-esp {
+      background: #0369a1;
+      font-size: 0.9rem;
+      padding: 13px 8px;
+    }
+
+    .btn-print-com {
+      background: #16a34a;
+      font-size: 0.9rem;
+      padding: 13px 8px;
+    }
+
+    .btn-novo {
+      background: #64748b;
+      font-size: 0.85rem;
+      padding: 10px;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 11px;
       border-radius: 6px;
-      font-size: 0.95rem;
+      text-align: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+      display: none;
     }
 
-    button { padding: 10px 14px; background: var(--primary); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
-    button:hover { opacity: 0.9; }
-    .btn-sync { background: #059669; }
-    .btn-limpar { background: #64748b; }
+    .status-success { background: #dcfce7; color: #166534; }
+    .status-error { background: #fee2e2; color: #991b1b; }
 
-    .table-responsive { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
-    th, td { padding: 10px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    th { background: #f1f5f9; font-weight: 600; }
-    
-    .action-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn-esp { padding: 8px 12px; font-size: 0.82rem; background: #0284c7; color: #fff; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; }
-    .btn-com { padding: 8px 12px; font-size: 0.82rem; background: #16a34a; color: #fff; border-radius: 6px; border: none; cursor: pointer; font-weight: bold; }
-
+    /* IFRAME OCULTO PARA IMPRESSÃO MOBILE E DESKTOP */
     #printFrame {
       position: fixed;
       right: 0;
@@ -67,47 +236,109 @@
 </head>
 <body>
 
-  <div class="container">
-    <h1>Painel de Emissão de Receitas</h1>
-
-    <div class="toolbar">
-      <!-- Seta de seleção direta de pacientes -->
-      <select id="selectPaciente" class="select-paciente" onchange="selecionarDaLista()">
-        <option value="">▼ Selecionar Paciente na Lista...</option>
-      </select>
-
-      <!-- Busca por texto -->
-      <input type="text" id="busca" class="search-input" placeholder="Ou digitar nome / remédio..." oninput="buscarPorTexto()">
-      
-      <button class="btn-limpar" onclick="limparFiltros()">Limpar</button>
-      <button class="btn-sync" onclick="carregarDadosPlanilha()">🔄 Atualizar</button>
+  <div class="card">
+    <div class="header">
+      <div>
+        <h1>Receituário & Planilha</h1>
+        <p>Busca, cadastro e impressão em 2 vias</p>
+      </div>
+      <button type="button" class="btn-mini" onclick="carregarPlanilha()">🔄 Sincronizar</button>
     </div>
 
-    <div class="table-responsive">
-      <table>
-        <thead>
-          <tr>
-            <th>Data</th>
-            <th>Paciente</th>
-            <th>Endereço</th>
-            <th>Prescrição Solicitada</th>
-            <th>Ação</th>
-          </tr>
-        </thead>
-        <tbody id="tabelaDados">
-          <tr><td colspan="5" style="text-align: center; color: #64748b;">Carregando dados da planilha...</td></tr>
-        </tbody>
-      </table>
+    <!-- ÁREA DE BUSCA E SETAS PARA PASSAR PACIENTES DA PLANILHA -->
+    <div class="search-box">
+      <div class="search-box-title">
+        <span id="contadorRegistros">Carregando planilha...</span>
+      </div>
+
+      <!-- Setas + Seletor -->
+      <div class="nav-row">
+        <button type="button" class="btn-arrow" onclick="navegarPaciente(-1)" title="Paciente Anterior">◀</button>
+        <select id="selectPaciente" onchange="selecionarPacientePorIndice(this.value)">
+          <option value="">▼ Selecione um paciente...</option>
+        </select>
+        <button type="button" class="btn-arrow" onclick="navegarPaciente(1)" title="Próximo Paciente">▶</button>
+      </div>
+
+      <!-- Busca rápida por texto -->
+      <div class="search-input-row">
+        <input type="text" id="campoBusca" placeholder="Buscar nome ou remédio na planilha..." oninput="filtrarListaPacientes()">
+      </div>
     </div>
+
+    <form id="agenteForm">
+      <div class="field">
+        <label for="paciente">Nome do Paciente *</label>
+        <input type="text" id="paciente" required placeholder="Nome completo">
+      </div>
+
+      <div class="field">
+        <label for="endereco">Endereço</label>
+        <input type="text" id="endereco" placeholder="Rua, número, comunidade/bairro">
+      </div>
+
+      <div class="field">
+        <label for="data">Data da Receita</label>
+        <input type="date" id="data" required>
+      </div>
+
+      <!-- Remédio 1 -->
+      <div class="med-group">
+        <div class="med-title">Medicamento 1 *</div>
+        <div class="grid-2">
+          <input type="text" id="rem1" placeholder="Nome / Dosagem" required>
+          <input type="text" id="qtde1" placeholder="Qtde / Caixas" required>
+        </div>
+        <input type="text" id="uso1" placeholder="Como tomar (Ex: 1 comp à noite)" required>
+      </div>
+
+      <!-- Remédio 2 -->
+      <div class="med-group">
+        <div class="med-title">Medicamento 2 (Opcional)</div>
+        <div class="grid-2">
+          <input type="text" id="rem2" placeholder="Nome / Dosagem">
+          <input type="text" id="qtde2" placeholder="Qtde">
+        </div>
+        <input type="text" id="uso2" placeholder="Como tomar">
+      </div>
+
+      <!-- Remédio 3 -->
+      <div class="med-group">
+        <div class="med-title">Medicamento 3 (Opcional)</div>
+        <div class="grid-2">
+          <input type="text" id="rem3" placeholder="Nome / Dosagem">
+          <input type="text" id="qtde3" placeholder="Qtde">
+        </div>
+        <input type="text" id="uso3" placeholder="Como tomar">
+      </div>
+
+      <!-- BOTÕES DE IMPRESSÃO DIRETA (2 VIAS A4 PAISAGEM) -->
+      <div class="print-actions">
+        <button type="button" class="btn-print-esp" onclick="imprimirFormulario('especial')">🖨️ Imprimir Especial</button>
+        <button type="button" class="btn-print-com" onclick="imprimirFormulario('comum')">📄 Imprimir Comum</button>
+      </div>
+
+      <button type="submit" id="btnSalvar">💾 Salvar na Planilha</button>
+      <button type="button" class="btn-novo" onclick="limparFormulario()">🧹 Limpar Campos (Novo)</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
   </div>
 
   <iframe id="printFrame"></iframe>
 
   <script>
+    const SHEETDB_URL = "https://sheetdb.io/api/v1/ghpbldlu1eecm";
     const CSV_URL = "https://docs.google.com/spreadsheets/d/1CR6oQoCXjjDPgBqkLdK92kxBIP2SVhZd2QUFYf_U3tM/export?format=csv&gid=1134082617";
 
-    let listaPacientes = [];
+    let todosPacientes = [];
+    let pacientesFiltrados = [];
+    let indiceAtual = -1;
 
+    document.getElementById('data').value = new Date().toISOString().split('T')[0];
+
+    // =========================================================================
+    // LEITURA DA PLANILHA E NAVEGAÇÃO COM SETAS
+    // =========================================================================
     function parseCSVLine(str) {
       let arr = [];
       let quote = false;
@@ -121,144 +352,226 @@
       return arr.map(v => v.replace(/^"|"$/g, '').trim());
     }
 
-    async function carregarDadosPlanilha() {
+    async function carregarPlanilha() {
+      const contador = document.getElementById('contadorRegistros');
+      contador.innerText = "Sincronizando planilha...";
       try {
         const resp = await fetch(CSV_URL + '&t=' + Date.now());
         const texto = await resp.text();
-        processarCSV(texto);
+        const linhas = texto.split(/\r?\n/).filter(l => l.trim().length > 0);
+
+        if (linhas.length <= 1) {
+          contador.innerText = "Planilha vazia";
+          return;
+        }
+
+        const headers = parseCSVLine(linhas[0]).map(h => h.toLowerCase());
+        const getIdx = (termos) => headers.findIndex(h => termos.some(t => h.includes(t)));
+
+        const iData = getIdx(['data da receita', 'data']);
+        const iPac = getIdx(['paciente', 'nome']);
+        const iEnd = getIdx(['endereco', 'endereço']);
+        const iR1 = getIdx(['remedio 1', 'rem 1', 'medicamento 1']);
+        const iQ1 = getIdx(['quantidade 1', 'qtde 1']);
+        const iU1 = getIdx(['uso 1']);
+        const iR2 = getIdx(['remedio 2', 'rem 2']);
+        const iQ2 = getIdx(['quantidade 2', 'qtde 2']);
+        const iU2 = getIdx(['uso 2']);
+        const iR3 = getIdx(['remedio 3', 'rem 3']);
+        const iQ3 = getIdx(['quantidade 3', 'qtde 3']);
+        const iU3 = getIdx(['uso 3']);
+
+        todosPacientes = [];
+        for (let i = 1; i < linhas.length; i++) {
+          const cols = parseCSVLine(linhas[i]);
+          const pac = cols[iPac !== -1 ? iPac : 2];
+          if (!pac) continue;
+
+          todosPacientes.push({
+            data: cols[iData !== -1 ? iData : 1] || '',
+            paciente: pac,
+            endereco: cols[iEnd !== -1 ? iEnd : 3] || '',
+            rem1: cols[iR1 !== -1 ? iR1 : 4] || '',
+            qtde1: cols[iQ1 !== -1 ? iQ1 : 5] || '',
+            uso1: cols[iU1 !== -1 ? iU1 : 6] || '',
+            rem2: cols[iR2 !== -1 ? iR2 : 7] || '',
+            qtde2: cols[iQ2 !== -1 ? iQ2 : 8] || '',
+            uso2: cols[iU2 !== -1 ? iU2 : 9] || '',
+            rem3: cols[iR3 !== -1 ? iR3 : 10] || '',
+            qtde3: cols[iQ3 !== -1 ? iQ3 : 11] || '',
+            uso3: cols[iU3 !== -1 ? iU3 : 12] || '',
+          });
+        }
+
+        // Inverte para os mais recentes aparecerem primeiro ou mantém ordem
+        todosPacientes.reverse();
+        pacientesFiltrados = [...todosPacientes];
+        atualizarSelect();
       } catch (err) {
-        console.error("Erro ao carregar planilha:", err);
+        contador.innerText = "Erro ao ler planilha";
+        console.error(err);
       }
     }
 
-    function processarCSV(texto) {
-      const linhas = texto.split(/\r?\n/).filter(l => l.trim().length > 0);
-      if (linhas.length <= 1) {
-        document.getElementById('tabelaDados').innerHTML = '<tr><td colspan="5" style="text-align:center;">Nenhum registro localizado.</td></tr>';
-        return;
-      }
-
-      const headers = parseCSVLine(linhas[0]).map(h => h.toLowerCase());
-      const getIdx = (termos) => headers.findIndex(h => termos.some(t => h.includes(t)));
-
-      const iData = getIdx(['data da receita', 'data']);
-      const iPac = getIdx(['paciente', 'nome']);
-      const iEnd = getIdx(['endereco', 'endereço']);
-      const iR1 = getIdx(['remedio 1', 'rem 1', 'medicamento 1']);
-      const iQ1 = getIdx(['quantidade 1', 'qtde 1']);
-      const iU1 = getIdx(['uso 1']);
-      const iR2 = getIdx(['remedio 2', 'rem 2']);
-      const iQ2 = getIdx(['quantidade 2', 'qtde 2']);
-      const iU2 = getIdx(['uso 2']);
-      const iR3 = getIdx(['remedio 3', 'rem 3']);
-      const iQ3 = getIdx(['quantidade 3', 'qtde 3']);
-      const iU3 = getIdx(['uso 3']);
-
-      listaPacientes = [];
-      for (let i = 1; i < linhas.length; i++) {
-        const cols = parseCSVLine(linhas[i]);
-        const pac = cols[iPac !== -1 ? iPac : 2];
-        if (!pac) continue;
-
-        listaPacientes.push({
-          idOriginal: listaPacientes.length,
-          data: cols[iData !== -1 ? iData : 1] || '',
-          paciente: pac,
-          endereco: cols[iEnd !== -1 ? iEnd : 3] || '',
-          rem1: cols[iR1 !== -1 ? iR1 : 4] || '',
-          qtde1: cols[iQ1 !== -1 ? iQ1 : 5] || '',
-          uso1: cols[iU1 !== -1 ? iU1 : 6] || '',
-          rem2: cols[iR2 !== -1 ? iR2 : 7] || '',
-          qtde2: cols[iQ2 !== -1 ? iQ2 : 8] || '',
-          uso2: cols[iU2 !== -1 ? iU2 : 9] || '',
-          rem3: cols[iR3 !== -1 ? iR3 : 10] || '',
-          qtde3: cols[iQ3 !== -1 ? iQ3 : 11] || '',
-          uso3: cols[iU3 !== -1 ? iU3 : 12] || '',
-        });
-      }
-
-      popularSelectPacientes();
-      renderizarTabela(listaPacientes);
-    }
-
-    function popularSelectPacientes() {
+    function atualizarSelect() {
       const select = document.getElementById('selectPaciente');
-      select.innerHTML = '<option value="">▼ Selecionar Paciente na Lista (' + listaPacientes.length + ')...</option>';
+      const contador = document.getElementById('contadorRegistros');
+      select.innerHTML = '<option value="">▼ Selecione um paciente...</option>';
 
-      // Ordena alfabeticamente para facilitar achar na seta
-      const ordenados = [...listaPacientes].sort((a, b) => a.paciente.localeCompare(b.paciente));
-
-      ordenados.forEach(item => {
+      pacientesFiltrados.forEach((p, idx) => {
         const opt = document.createElement('option');
-        opt.value = item.idOriginal;
-        opt.textContent = item.paciente + (item.data ? ` (${item.data})` : '');
+        opt.value = idx;
+        opt.textContent = `${p.paciente}${p.data ? ' (' + p.data + ')' : ''}`;
         select.appendChild(opt);
       });
+
+      contador.innerText = `Planilha: ${pacientesFiltrados.length} paciente(s)`;
+      indiceAtual = -1;
     }
 
-    function selecionarDaLista() {
-      const idSelecionado = document.getElementById('selectPaciente').value;
-      document.getElementById('busca').value = '';
+    function filtrarListaPacientes() {
+      const termo = document.getElementById('campoBusca').value.toLowerCase().trim();
+      if (!termo) {
+        pacientesFiltrados = [...todosPacientes];
+      } else {
+        pacientesFiltrados = todosPacientes.filter(p =>
+          p.paciente.toLowerCase().includes(termo) ||
+          (p.rem1 && p.rem1.toLowerCase().includes(termo)) ||
+          (p.rem2 && p.rem2.toLowerCase().includes(termo)) ||
+          (p.rem3 && p.rem3.toLowerCase().includes(termo))
+        );
+      }
+      atualizarSelect();
+      if (pacientesFiltrados.length === 1) {
+        selecionarPacientePorIndice(0);
+      }
+    }
 
-      if (idSelecionado === '') {
-        renderizarTabela(listaPacientes);
-        return;
+    function navegarPaciente(direcao) {
+      if (pacientesFiltrados.length === 0) return;
+
+      if (indiceAtual === -1) {
+        indiceAtual = direcao > 0 ? 0 : pacientesFiltrados.length - 1;
+      } else {
+        indiceAtual += direcao;
+        if (indiceAtual >= pacientesFiltrados.length) indiceAtual = 0;
+        if (indiceAtual < 0) indiceAtual = pacientesFiltrados.length - 1;
       }
 
-      const filtrado = listaPacientes.filter(d => String(d.idOriginal) === idSelecionado);
-      renderizarTabela(filtrado);
+      selecionarPacientePorIndice(indiceAtual);
     }
 
-    function buscarPorTexto() {
-      document.getElementById('selectPaciente').value = '';
-      const termo = document.getElementById('busca').value.toLowerCase();
+    function selecionarPacientePorIndice(idx) {
+      if (idx === "" || idx === null || idx === undefined) return;
+      idx = parseInt(idx, 10);
+      const p = pacientesFiltrados[idx];
+      if (!p) return;
 
-      const filtrados = listaPacientes.filter(d => 
-        d.paciente.toLowerCase().includes(termo) ||
-        (d.rem1 && d.rem1.toLowerCase().includes(termo)) ||
-        (d.rem2 && d.rem2.toLowerCase().includes(termo)) ||
-        (d.rem3 && d.rem3.toLowerCase().includes(termo))
-      );
+      indiceAtual = idx;
+      document.getElementById('selectPaciente').value = idx;
+      document.getElementById('contadorRegistros').innerText = `Registro ${idx + 1} de ${pacientesFiltrados.length}`;
 
-      renderizarTabela(filtrados);
-    }
+      document.getElementById('paciente').value = p.paciente;
+      document.getElementById('endereco').value = p.endereco;
 
-    function limparFiltros() {
-      document.getElementById('selectPaciente').value = '';
-      document.getElementById('busca').value = '';
-      renderizarTabela(listaPacientes);
-    }
-
-    function renderizarTabela(lista) {
-      const tbody = document.getElementById('tabelaDados');
-      tbody.innerHTML = '';
-
-      if (lista.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">Nenhum registro localizado.</td></tr>';
-        return;
+      // Converte DD/MM/AAAA para AAAA-MM-DD se necessário
+      if (p.data && p.data.includes('/')) {
+        const partes = p.data.split('/');
+        if (partes.length === 3) {
+          const ano = partes[2].length === 2 ? '20' + partes[2] : partes[2];
+          document.getElementById('data').value = `${ano}-${partes[1].padStart(2, '0')}-${partes[0].padStart(2, '0')}`;
+        }
       }
 
-      lista.forEach((item) => {
-        const meds = [item.rem1, item.rem2, item.rem3].filter(Boolean).join(' | ');
-        const tr = document.createElement('tr');
-        
-        tr.innerHTML = `
-          <td>${item.data || '-'}</td>
-          <td><strong>${item.paciente}</strong></td>
-          <td>${item.endereco || '-'}</td>
-          <td>${meds}</td>
-          <td>
-            <div class="action-group">
-              <button class="btn-esp" onclick="imprimir(${item.idOriginal}, 'especial')">🖨️ Especial</button>
-              <button class="btn-com" onclick="imprimir(${item.idOriginal}, 'comum')">📄 Comum</button>
-            </div>
-          </td>
-        `;
+      document.getElementById('rem1').value = p.rem1;
+      document.getElementById('qtde1').value = p.qtde1;
+      document.getElementById('uso1').value = p.uso1;
 
-        tbody.appendChild(tr);
-      });
+      document.getElementById('rem2').value = p.rem2;
+      document.getElementById('qtde2').value = p.qtde2;
+      document.getElementById('uso2').value = p.uso2;
+
+      document.getElementById('rem3').value = p.rem3;
+      document.getElementById('qtde3').value = p.qtde3;
+      document.getElementById('uso3').value = p.uso3;
     }
 
+    function limparFormulario() {
+      document.getElementById('agenteForm').reset();
+      document.getElementById('data').value = new Date().toISOString().split('T')[0];
+      document.getElementById('selectPaciente').value = "";
+      indiceAtual = -1;
+      document.getElementById('contadorRegistros').innerText = `Planilha: ${pacientesFiltrados.length} paciente(s)`;
+      document.getElementById('statusMsg').style.display = "none";
+    }
+
+    // =========================================================================
+    // GRAVAÇÃO VIA SHEETDB (MANTIDO ORIGINAL)
+    // =========================================================================
+    const form = document.getElementById('agenteForm');
+    const btn = document.getElementById('btnSalvar');
+    const msg = document.getElementById('statusMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      btn.disabled = true;
+      btn.innerText = "Gravando na planilha...";
+      msg.style.display = "none";
+
+      const dataFormatada = document.getElementById('data').value.split('-').reverse().join('/');
+
+      const payload = {
+        data: [{
+          "Data e Hora": new Date().toLocaleString('pt-BR'),
+          "Data da Receita": dataFormatada,
+          "Paciente": document.getElementById('paciente').value.trim(),
+          "Endereco": document.getElementById('endereco').value.trim(),
+          "Remedio 1": document.getElementById('rem1').value.trim(),
+          "Quantidade 1": document.getElementById('qtde1').value.trim(),
+          "Uso 1": document.getElementById('uso1').value.trim(),
+          "Remedio 2": document.getElementById('rem2').value.trim(),
+          "Quantidade 2": document.getElementById('qtde2').value.trim(),
+          "Uso 2": document.getElementById('uso2').value.trim(),
+          "Remedio 3": document.getElementById('rem3').value.trim(),
+          "Quantidade 3": document.getElementById('qtde3').value.trim(),
+          "Uso 3": document.getElementById('uso3').value.trim()
+        }]
+      };
+
+      try {
+        const response = await fetch(SHEETDB_URL, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          msg.className = "status-msg status-success";
+          msg.innerText = "Receita gravada com sucesso!";
+          msg.style.display = "block";
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(carregarPlanilha, 1500);
+        } else {
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData.error || "Erro ao responder");
+        }
+      } catch (err) {
+        msg.className = "status-msg status-error";
+        msg.innerText = "Falha ao gravar na planilha. Verifique sua conexão.";
+        msg.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "💾 Salvar na Planilha";
+      }
+    });
+
+    // =========================================================================
+    // MOTOR DE IMPRESSÃO (2 VIAS A4 PAISAGEM COM BRASÃO)
+    // =========================================================================
     function gerarMedsHtml(dados) {
       let html = '';
       if (dados.rem1) html += `<div class="med-item"><div class="med-linha"><span>${dados.rem1}</span><span>${dados.qtde1 || ''}</span></div><div class="med-posologia">Uso: ${dados.uso1 || ''}</div></div>`;
@@ -359,18 +672,36 @@
       `;
     }
 
-    function imprimir(idOriginal, modelo) {
-      const item = listaPacientes.find(d => d.idOriginal === idOriginal);
-      if (!item) return;
+    function imprimirFormulario(modelo) {
+      const pacienteNome = document.getElementById('paciente').value.trim();
+      if (!pacienteNome) {
+        alert("Preencha ou selecione o nome do paciente antes de imprimir.");
+        return;
+      }
+
+      const dados = {
+        data: document.getElementById('data').value.split('-').reverse().join('/'),
+        paciente: pacienteNome,
+        endereco: document.getElementById('endereco').value.trim(),
+        rem1: document.getElementById('rem1').value.trim(),
+        qtde1: document.getElementById('qtde1').value.trim(),
+        uso1: document.getElementById('uso1').value.trim(),
+        rem2: document.getElementById('rem2').value.trim(),
+        qtde2: document.getElementById('qtde2').value.trim(),
+        uso2: document.getElementById('uso2').value.trim(),
+        rem3: document.getElementById('rem3').value.trim(),
+        qtde3: document.getElementById('qtde3').value.trim(),
+        uso3: document.getElementById('uso3').value.trim()
+      };
 
       const iframe = document.getElementById('printFrame');
       const doc = iframe.contentWindow.document;
 
       let htmlVias = '';
       if (modelo === 'especial') {
-        htmlVias = criarViaEspecial(item, '1ª Via (Branca) - Farmácia') + criarViaEspecial(item, '2ª Via (Azul) - Paciente');
+        htmlVias = criarViaEspecial(dados, '1ª Via (Branca) - Farmácia') + criarViaEspecial(dados, '2ª Via (Azul) - Paciente');
       } else {
-        htmlVias = criarViaComum(item) + criarViaComum(item);
+        htmlVias = criarViaComum(dados) + criarViaComum(dados);
       }
 
       const conteudoCompleto = `
@@ -379,76 +710,28 @@
         <head>
           <meta charset="UTF-8">
           <style>
-            @page {
-              size: A4 landscape;
-              margin: 4mm 5mm;
-            }
+            @page { size: A4 landscape; margin: 4mm 5mm; }
             * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
             body { background: #fff; width: 100%; height: 100%; }
-            .grid-duplo {
-              display: grid;
-              grid-template-columns: 1fr 1fr;
-              gap: 8mm;
-              width: 100%;
-              height: 100vh;
-              box-sizing: border-box;
-            }
-            .box-especial {
-              border: 2px solid #cc0000;
-              border-radius: 12px;
-              padding: 4mm 5mm;
-              display: flex;
-              flex-direction: column;
-              justify-content: space-between;
-              font-size: 8pt;
-              line-height: 1.2;
-              height: 100%;
-            }
-            .esp-topo-grid {
-              display: grid;
-              grid-template-columns: auto 1fr auto;
-              align-items: center;
-              gap: 3mm;
-              border-bottom: 1.5px solid #cc0000;
-              padding-bottom: 1.5mm;
-              margin-bottom: 2mm;
-            }
+            .grid-duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; width: 100%; height: 100vh; }
+            .box-especial { border: 2px solid #cc0000; border-radius: 12px; padding: 4mm 5mm; display: flex; flex-direction: column; justify-content: space-between; font-size: 8pt; line-height: 1.2; height: 100%; }
+            .esp-topo-grid { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 3mm; border-bottom: 1.5px solid #cc0000; padding-bottom: 1.5mm; margin-bottom: 2mm; }
             .esp-logo-img { width: 15mm; height: auto; }
             .esp-topo-txt h2 { font-size: 9pt; font-weight: 800; margin: 0; color: #cc0000; }
             .esp-topo-txt p { margin: 0.5px 0; font-size: 6.8pt; color: #111; }
             .esp-vias { text-align: right; font-size: 7.5pt; font-weight: 800; color: #cc0000; line-height: 1.2; }
             .esp-paciente { margin-bottom: 1.5mm; font-size: 8pt; }
-            .esp-receita {
-              flex-grow: 1;
-              border: 1px solid #cc0000;
-              padding: 2.5mm;
-              margin-bottom: 1.5mm;
-              min-height: 52mm;
-            }
+            .esp-receita { flex-grow: 1; border: 1px solid #cc0000; padding: 2.5mm; margin-bottom: 1.5mm; min-height: 52mm; }
             .med-item { margin-bottom: 3mm; }
             .med-linha { display: flex; justify-content: space-between; font-weight: 800; font-size: 8.5pt; }
             .med-posologia { font-size: 8pt; margin-left: 2mm; color: #111; }
-            .esp-rodape-grid {
-              display: grid;
-              grid-template-columns: 1.15fr 0.85fr;
-              border: 1px solid #cc0000;
-              font-size: 6.5pt;
-            }
+            .esp-rodape-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; border: 1px solid #cc0000; font-size: 6.5pt; }
             .esp-col-comprador { border-right: 1px solid #cc0000; }
             .esp-titulo-box { font-weight: 800; padding: 1mm 2mm; border-bottom: 1px solid #cc0000; background: #fdf2f2; color: #cc0000; }
             .esp-box-corpo { padding: 1.5mm 2mm; }
             .line-f { display: flex; margin-bottom: 1mm; }
             .line-f span { border-bottom: 1px dotted #000; flex-grow: 1; margin-left: 2px; }
-
-            .box-psf {
-              border: 2.2px solid #cc0000;
-              border-radius: 12px;
-              padding: 4mm 5mm;
-              display: flex;
-              flex-direction: column;
-              justify-content: space-between;
-              height: 100%;
-            }
+            .box-psf { border: 2.2px solid #cc0000; border-radius: 12px; padding: 4mm 5mm; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
             .psf-topo { display: flex; align-items: center; gap: 3mm; margin-bottom: 1.5mm; }
             .psf-logo-img { width: 17mm; height: auto; }
             .psf-topo-txt { flex-grow: 1; text-align: center; color: #cc0000; }
@@ -465,9 +748,7 @@
           </style>
         </head>
         <body>
-          <div class="grid-duplo">
-            ${htmlVias}
-          </div>
+          <div class="grid-duplo">${htmlVias}</div>
         </body>
         </html>
       `;
@@ -482,7 +763,7 @@
       }, 400);
     }
 
-    window.onload = carregarDadosPlanilha;
+    window.onload = carregarPlanilha;
   </script>
 </body>
 </html>
